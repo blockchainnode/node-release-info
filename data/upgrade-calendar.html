@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>节点升级日历</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #152340;
+      --muted: #52627d;
+      --line: #dfe6f1;
+      --paper: #fff;
+      --canvas: #f4f7fc;
+      --accent: #2949bf;
+      --fork: #edf1ff;
+      --fork-ink: #243e9b;
+      --fork-edge: #6079db;
+      --security: #fff2dd;
+      --security-ink: #744600;
+      --security-edge: #bc791e;
+      --notice: #f3edff;
+      --notice-ink: #5c3697;
+      --notice-edge: #906bcc;
+      --shadow: 0 12px 34px #1a34670b, 0 3px 9px #1a346708;
+      font-family: "Instrument Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input, select { font: inherit; }
+    button, select, .action { cursor: pointer; }
+    button, input, select, .action {
+      border: 1px solid var(--line);
+      background-color: var(--paper);
+      color: inherit;
+      border-radius: 9px;
+    }
+    button:hover, .action:hover { border-color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    h1, h2, p { margin: 0; }
+    [hidden] { display: none !important; }
+    main { max-width: 1520px; margin: auto; padding: 32px 32px 44px; }
+    .hero {
+      padding: clamp(24px, 4vw, 48px);
+      border: 1px solid #ded9cf;
+      border-radius: 20px;
+      background:
+        linear-gradient(100deg, #f7f5f0 10%, #f2efe8e6 56%, #e9e4d980),
+        repeating-linear-gradient(90deg, #7d73631a 0 1px, transparent 1px 34px),
+        repeating-linear-gradient(0deg, #7d73631a 0 1px, transparent 1px 34px),
+        #ece8df;
+      box-shadow: 0 12px 30px #332b1714;
+      color: #28251f;
+    }
+    h1 { font-size: clamp(1.85rem, 3.6vw, 3rem); line-height: 1.12; letter-spacing: -.045em; }
+    .hero p { color: #625a4d; margin-top: 10px; font-size: .94rem; }
+    .filters, .month-controls, .links, .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .action { padding: 8px 12px; text-decoration: none; }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0 16px;
+    }
+    .filters input, .filters select { min-height: 42px; padding: 8px 12px; }
+    .filters input {
+      width: min(310px, 100%);
+      padding-left: 38px;
+      background-image: radial-gradient(circle, transparent 4px, var(--muted) 4.5px 6px, transparent 6.5px),
+        linear-gradient(45deg, transparent 40%, var(--muted) 41% 59%, transparent 60%);
+      background-position: 12px 11px, 23px 21px;
+      background-size: 14px 14px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+    .filters input::placeholder { color: var(--muted); }
+    .type-filter { position: relative; display: inline-flex; }
+    .type-filter select {
+      appearance: none;
+      min-width: 132px;
+      padding-inline: 14px 36px;
+      border-color: #d9d4cb;
+      background: #faf8f4;
+      color: #28251f;
+      font-size: .875rem;
+      font-weight: 650;
+    }
+    .type-filter select:hover { border-color: #a49a8b; background: #f3efe8; }
+    .type-filter select:focus-visible { outline-color: #73695b; }
+    .type-filter::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: 15px;
+      top: calc(50% - 5px);
+      width: 7px;
+      height: 7px;
+      border: solid #625a4d;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+    @media (forced-colors: active) {
+      .type-filter select { appearance: auto; padding-inline-end: 12px; }
+      .type-filter::after { display: none; }
+    }
+    .status, .muted, .empty { color: var(--muted); font-size: .875rem; }
+    .status { overflow-wrap: anywhere; }
+    .layout { display: grid; gap: 18px; }
+    .sidebar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .panel {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 17px 18px;
+    }
+    h2 { font-size: 1.06rem; }
+    .calendar-head { padding: 20px 22px; }
+    #month-title { font-size: clamp(1.3rem, 2.3vw, 1.75rem); letter-spacing: -.035em; }
+    .month-summary { margin-top: 4px; color: var(--muted); font-size: .84rem; }
+    .month-controls button { min-width: 38px; min-height: 38px; padding: 4px 10px; }
+    #previous, #next { font-size: 1.3rem; line-height: 1; }
+    #today { background: var(--fork); border-color: #dce4ff; color: var(--fork-ink); font-weight: 650; }
+    #today:hover { border-color: var(--accent); }
+    .legend {
+      gap: 8px 18px;
+      padding: 0 22px 16px;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .legend span::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--fork-edge); }
+    .legend .security::before { background: var(--security-edge); }
+    .legend .notice::before { background: var(--notice-edge); }
+    .calendar-scroll { overflow-x: auto; border-radius: 0 0 16px 16px; }
+    .calendar-scroll:focus-visible { outline-offset: -2px; }
+    .weekdays, .calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); min-width: 700px; }
+    .weekdays { background: #f3f6fc; border-block: 1px solid var(--line); }
+    .weekdays span { color: var(--muted); text-align: center; padding: 9px 0; font-size: .82rem; font-weight: 650; }
+    .day {
+      min-height: 108px;
+      min-width: 0;
+      padding: 7px;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+    .day:nth-child(7n) { border-right: 0; }
+    .day:nth-last-child(-n+7) { border-bottom: 0; }
+    .day:nth-child(7n+6), .day:nth-child(7n) { background: #f9fbff; }
+    .day.outside { background: #f2f5fa; }
+    .day.selected { background: #f0f4ff; box-shadow: inset 0 0 0 2px var(--fork-edge); }
+    .day-number {
+      border: 0;
+      background: transparent;
+      border-radius: 50%;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 3px;
+      font-size: .86rem;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    .day-number:hover { background: var(--fork); }
+    .outside .day-number { color: var(--muted); font-weight: 400; }
+    .day-number[aria-current="date"] { background: var(--accent); color: #fff; }
+    .event {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+      padding: 6px 7px;
+      border: 1px solid transparent;
+      border-inline-start: 3px solid var(--fork-edge);
+      border-radius: 6px;
+      background: var(--fork);
+      color: var(--fork-ink);
+      text-align: left;
+      font-size: .82rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .event small { color: inherit; font-size: .78rem; font-variant-numeric: tabular-nums; }
+    .event.security { border-inline-start-color: var(--security-edge); background: var(--security); color: var(--security-ink); }
+    .event.notice { border-inline-start-color: var(--notice-edge); background: var(--notice); color: var(--notice-ink); }
+    .event:hover { border-color: currentColor; }
+    .event .estimate {
+      display: inline-block;
+      padding: 0 4px;
+      border: 1px solid currentColor;
+      border-radius: 4px;
+      font-size: .68rem;
+      white-space: nowrap;
+    }
+    .records { display: grid; gap: 7px; padding: 0 12px 12px; margin: 0; list-style: none; }
+    .record {
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      background: #f8faff;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    .record strong { font-size: .91rem; }
+    .record small { display: block; margin-top: 4px; color: var(--muted); font-size: .81rem; line-height: 1.45; }
+    .agenda-date { color: var(--accent); font-weight: 650; font-variant-numeric: tabular-nums; }
+    .empty { padding: 0 18px 16px; }
+    .count {
+      border-radius: 99px;
+      background: var(--fork);
+      color: var(--fork-ink);
+      font-size: .76rem;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 9px;
+    }
+    .security .count, .badge.security { background: var(--security); color: var(--security-ink); }
+    .pending .count, .badge.notice { background: var(--notice); color: var(--notice-ink); }
+    footer { margin-top: 16px; font-size: .8rem; color: var(--muted); }
+    dialog {
+      max-width: 630px;
+      width: calc(100% - 32px);
+      max-height: calc(100dvh - 32px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: 0 20px 80px #11244840;
+      color: var(--ink);
+      padding: 24px;
+    }
+    dialog::backdrop { background: #10244d79; }
+    .detail-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .detail-head button { min-width: 36px; min-height: 36px; }
+    .detail-head h2 { overflow-wrap: anywhere; font-size: 1.45rem; }
+    .detail-head p { overflow-wrap: anywhere; margin-top: 4px; }
+    .badge { display: inline-block; margin-top: 12px; border-radius: 99px; background: var(--fork); color: var(--fork-ink); padding: 5px 10px; font-size: .8rem; }
+    dl {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px 14px;
+      margin: 16px 0;
+      padding: 14px;
+      background: #f6f8fd;
+      border-radius: 12px;
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+    dt { color: var(--muted); }
+    dd { margin: 0; overflow-wrap: anywhere; }
+    #detail-evidence, #detail-schedule { white-space: pre-wrap; }
+    @media (max-width: 600px) {
+      main { padding: 14px 12px 28px; }
+      .hero { border-radius: 16px; }
+      .toolbar { margin: 14px 0 12px; }
+      .filters { width: 100%; }
+      .filters input { width: auto; flex: 1; min-width: 120px; }
+      .calendar-head { padding: 14px; }
+      .legend { padding: 0 14px 12px; gap: 6px 12px; }
+      .day { padding: 5px; }
+      dialog { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <h1>节点升级日历</h1>
+      <p>硬分叉、安全升级与客户端提醒</p>
+    </header>
+    <div class="toolbar">
+      <div class="filters">
+        <input id="search" type="search" placeholder="搜索项目、版本或升级名称" aria-label="搜索项目、版本或升级名称">
+        <div class="type-filter">
+          <select id="type" aria-label="升级类型">
+            <option value="all">全部类型</option>
+            <option value="hardfork">硬分叉相关</option>
+            <option value="security">安全升级</option>
+            <option value="notice">升级提醒</option>
+          </select>
+        </div>
+      </div>
+      <p class="status" id="status" role="status">正在加载 CSV…</p>
+    </div>
+
+    <div class="layout" id="layout" hidden>
+      <section class="panel" id="month-panel" aria-labelledby="month-title">
+        <div class="panel-head calendar-head">
+          <div>
+            <h2 id="month-title" aria-live="polite"></h2>
+            <p class="month-summary" id="month-summary"></p>
+          </div>
+          <div class="month-controls">
+            <button id="previous" type="button" aria-label="上个月">‹</button>
+            <button id="today" type="button">今天</button>
+            <button id="next" type="button" aria-label="下个月">›</button>
+          </div>
+        </div>
+        <div class="legend" aria-label="日历图例">
+          <span>硬分叉相关</span><span class="security">安全升级</span><span class="notice">升级提醒</span>
+        </div>
+        <div class="calendar-scroll" tabindex="0" role="region" aria-labelledby="month-title">
+          <div class="weekdays" aria-hidden="true">
+            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+          </div>
+          <div class="calendar" id="calendar"></div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel" id="agenda-panel" aria-labelledby="agenda-title">
+          <div class="panel-head">
+            <h2 id="agenda-title">本月节点</h2>
+            <button class="action" id="clear-day" type="button" hidden>查看整月</button>
+            <span class="count" id="agenda-count"></span>
+          </div>
+          <p class="empty" id="agenda-empty" hidden></p>
+          <ul class="records" id="agenda-records"></ul>
+        </section>
+        <section class="panel security" id="security-panel" aria-labelledby="security-title">
+          <div class="panel-head">
+            <h2 id="security-title">安全升级</h2>
+            <span class="count" id="security-count"></span>
+          </div>
+          <p class="empty" id="security-empty" hidden></p>
+          <ul class="records" id="security-records"></ul>
+        </section>
+        <section class="panel pending" id="pending-panel" aria-labelledby="pending-title" hidden>
+          <div class="panel-head">
+            <h2 id="pending-title">待排期与待核实</h2>
+            <span class="count" id="pending-count"></span>
+          </div>
+          <p class="empty" id="pending-empty" hidden></p>
+          <ul class="records" id="pending-records"></ul>
+        </section>
+      </aside>
+    </div>
+    <footer id="source-note" hidden>日期沿用发布说明和补充公告。安全升级与待排期资料跨月显示。</footer>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-head">
+      <div>
+        <h2 id="detail-title"></h2>
+        <p id="detail-tag" class="muted"></p>
+      </div>
+      <form method="dialog"><button aria-label="关闭详情" autofocus>×</button></form>
+    </div>
+    <span class="badge" id="detail-type"></span>
+    <dl>
+      <dt>日期</dt><dd id="detail-dates"></dd>
+      <dt id="timing-label">排期说明</dt><dd id="detail-timing"></dd>
+      <dt id="height-label">激活高度</dt><dd id="detail-height"></dd>
+      <dt id="schedule-label">分叉计划</dt><dd id="detail-schedule"></dd>
+      <dt>缓存建议</dt><dd id="detail-needed"></dd>
+      <dt id="reason-label">升级说明</dt><dd id="detail-reason"></dd>
+      <dt id="evidence-label">依据</dt><dd id="detail-evidence"></dd>
+    </dl>
+    <div class="links" id="detail-links"></div>
+  </dialog>
+
+  <script>
+    "use strict";
+
+    const $ = (id) => document.getElementById(id);
+    const defaultCsv = "future-hardfork-security.csv";
+    const statusLabels = { yes: "需要升级", no: "无需升级", unknown: "待确认", "": "无缓存建议" };
+    const monthFormatter = new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long" });
+    const calendar = $("calendar");
+    const detail = $("detail");
+    let entries = [];
+    let month = startOfMonth(new Date());
+    let selectedDay = "";
+
+    function parseCsv(text) {
+      // Match a quoted field, a plain field, or a delimiter without splitting quoted newlines.
+      const tokens = /"((?:[^"]|"")*)"|([^",\r\n]+)|,|\r\n|[\r\n]/gy;
+      text = text.replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let field = "";
+      let hasField = false;
+      let offset = 0;
+      while (offset < text.length) {
+        const match = tokens.exec(text);
+        if (!match) throw new Error("CSV 格式有误，请检查引号。");
+        offset = tokens.lastIndex;
+        const [token, quoted, plain] = match;
+        if (quoted !== undefined || plain !== undefined) {
+          if (hasField) throw new Error("CSV 格式有误，请检查列分隔符。");
+          field = quoted === undefined ? plain : quoted.replace(/""/g, '"');
+          hasField = true;
+        } else {
+          row.push(field);
+          field = "";
+          hasField = false;
+          if (token !== ",") {
+            if (row.some((value) => value.trim())) rows.push(row);
+            row = [];
+          }
+        }
+      }
+      if (row.length || hasField) rows.push([...row, field]);
+      return rows;
+    }
+
+    function readEntries(text) {
+      const [header, ...rows] = parseCsv(text);
+      const columns = header?.map((name) => name.trim()) || [];
+      const required = ["type", "repository", "tag", "activation_dates", "upgrade_needed",
+        "upgrade_reason", "tag_url", "release_url", "evidence"];
+      if (new Set(columns).size !== columns.length || !required.every((name) => columns.includes(name))) {
+        throw new Error("CSV 缺少必要列或表头重复，请参考默认 CSV。");
+      }
+      const parsed = rows.map((values, index) => {
+        const rowNumber = index + 1;
+        if (values.length !== columns.length) throw new Error(`第 ${rowNumber} 条记录的列数有误。`);
+        const item = Object.fromEntries(columns.map((name, i) => [name, values[i].trim()]));
+        item.activation_height ??= "";
+        item.fork_schedule ??= "";
+        item.schedule_status ??= "";
+        item.key = JSON.stringify([item.repository.toLowerCase(), item.tag]);
+        item.dates = [...new Set(item.activation_dates.split(",").map((date) => date.trim()).filter(Boolean))].sort();
+        if (!["hardfork", "security", "notice"].includes(item.type) || !item.repository ||
+            (!item.tag && !item.schedule_status) ||
+            !Object.hasOwn(statusLabels, item.upgrade_needed)) {
+          throw new Error(`第 ${rowNumber} 条记录的类型、项目、Tag 或缓存建议有误。`);
+        }
+        if ((item.type === "hardfork" && !item.dates.length && !item.schedule_status) ||
+            item.dates.some((date) => !validDate(date))) {
+          throw new Error(`第 ${rowNumber} 条记录的日期有误，请使用 YYYY-MM-DD。`);
+        }
+        return item;
+      });
+      const forkKeys = new Set(parsed.filter(
+        (item) => item.type === "hardfork" || item.activation_height || item.fork_schedule
+      ).map((item) => item.key));
+      const securityKeys = new Set(parsed.filter((item) => item.type === "security").map((item) => item.key));
+      for (const item of parsed) {
+        item.isFork = forkKeys.has(item.key);
+        item.isSecurity = securityKeys.has(item.key);
+      }
+      return parsed;
+    }
+
+    function dayKey(date) {
+      return [String(date.getFullYear()).padStart(4, "0"), String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0")].join("-");
+    }
+
+    function validDate(value) {
+      return /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+        new Date(value + "T12:00:00").toString() !== "Invalid Date" &&
+        dayKey(new Date(value + "T12:00:00")) === value;
+    }
+
+    function startOfMonth(date) {
+      const first = new Date(date);
+      first.setDate(1);
+      return first;
+    }
+
+    function element(tag, className, label) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (label !== undefined) node.textContent = label;
+      return node;
+    }
+
+    function button(className, label, action) {
+      const node = element("button", className, label);
+      node.type = "button";
+      node.addEventListener("click", action);
+      return node;
+    }
+
+    function showDetail(item) {
+      $("detail-title").textContent = item.repository;
+      $("detail-tag").textContent = item.tag;
+      $("detail-tag").hidden = !item.tag;
+      $("detail-type").textContent = [
+        item.isFork && "硬分叉相关",
+        item.isSecurity && "安全升级",
+        item.type === "notice" && "升级提醒",
+      ].filter(Boolean).join(" · ");
+      $("detail-type").classList.toggle("security", item.isSecurity);
+      $("detail-type").classList.toggle("notice", item.type === "notice");
+      $("detail-dates").textContent = item.dates.join("、") || "待确认";
+      $("detail-needed").textContent = statusLabels[item.upgrade_needed];
+      for (const [name, value] of [
+        ["timing", item.schedule_status], ["height", item.activation_height], ["schedule", item.fork_schedule],
+        ["reason", item.upgrade_reason], ["evidence", item.evidence],
+      ]) {
+        $(`detail-${name}`).textContent = value;
+        $(`detail-${name}`).hidden = $(`${name}-label`).hidden = !value;
+      }
+      const links = $("detail-links");
+      links.replaceChildren();
+      for (const [label, url] of [["Tag", item.tag_url], ["发布说明或公告", item.release_url]]) {
+        if (!/^https?:\/\//i.test(url)) continue;
+        const link = element("a", "action", label);
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        links.append(link);
+      }
+      detail.showModal();
+    }
+
+    function renderRecords(name, records, emptyMessage) {
+      const list = $(`${name}-records`);
+      list.replaceChildren();
+      for (const { item, date } of records) {
+        const row = element("li");
+        const control = button("record", undefined, () => showDetail(item));
+        const title = element("strong", "", item.repository);
+        if (date) {
+          control.append(element("span", "agenda-date", date.slice(5)), document.createTextNode(" · "));
+        }
+        const metadata = [item.tag, item.schedule_status || statusLabels[item.upgrade_needed]].filter(Boolean);
+        if (name === "security" && item.isFork) metadata.push("硬分叉相关");
+        control.append(title, element("small", "", metadata.join(" · ")));
+        row.append(control);
+        list.append(row);
+      }
+      $(`${name}-count`).textContent = `${records.length} 条`;
+      const empty = $(`${name}-empty`);
+      empty.textContent = emptyMessage;
+      empty.hidden = records.length > 0;
+      list.hidden = !records.length;
+    }
+
+    function selectDay(key, moveFocus = true) {
+      month = startOfMonth(new Date(key + "T12:00:00"));
+      selectedDay = key;
+      render();
+      if (moveFocus) document.getElementById(`day-${key}`)?.focus();
+    }
+
+    function renderCalendar(byDay) {
+      $("month-title").textContent = monthFormatter.format(month);
+      calendar.replaceChildren();
+      const first = new Date(month);
+      const offset = (first.getDay() + 6) % 7;
+      first.setDate(1 - offset);
+      const last = new Date(month);
+      last.setMonth(last.getMonth() + 1, 0);
+      const cells = Math.ceil((offset + last.getDate()) / 7) * 7;
+      const now = dayKey(new Date());
+      for (let i = 0; i < cells; i++) {
+        const date = new Date(first);
+        date.setDate(first.getDate() + i);
+        const key = dayKey(date);
+        const events = byDay.get(key) || [];
+        const cell = element("div", "day");
+        cell.classList.toggle("outside", date.getMonth() !== month.getMonth());
+        cell.classList.toggle("selected", selectedDay === key);
+        const day = button("day-number", date.getDate(), () => selectDay(key));
+        day.id = `day-${key}`;
+        day.setAttribute("aria-label", `${key}，${events.length} 项升级`);
+        day.setAttribute("aria-pressed", String(selectedDay === key));
+        if (now === key) day.setAttribute("aria-current", "date");
+        cell.append(day);
+        for (const item of events) {
+          const event = button(`event ${item.type}`, undefined, () => showDetail(item));
+          event.append(
+            element("strong", "", item.repository),
+            document.createTextNode(" · "),
+            element("small", "", item.tag)
+          );
+          if (item.schedule_status.startsWith("估算")) {
+            event.append(document.createTextNode(" "), element("small", "estimate", "估算"));
+          }
+          event.setAttribute("aria-label", `${key} ${item.repository} ${item.tag} ${item.schedule_status}`.trim());
+          cell.append(event);
+        }
+        calendar.append(cell);
+      }
+    }
+
+    function render() {
+      const query = $("search").value.trim().toLowerCase();
+      const type = $("type").value;
+      const matching = entries.filter((item) => [
+        item.repository, item.tag, item.upgrade_reason, item.evidence, item.schedule_status,
+      ].join(" ").toLowerCase().includes(query));
+      const filtered = matching.filter((item) => type === "all" ||
+        (type === "hardfork" && item.isFork) ||
+        (type === "security" && item.isSecurity) ||
+        (type === "notice" && item.type === "notice"));
+      $("security-panel").hidden = !["all", "security"].includes(type);
+
+      const byDay = new Map();
+      for (const item of filtered) {
+        for (const date of item.dates) {
+          if (!byDay.has(date)) byDay.set(date, new Map());
+          const releases = byDay.get(date);
+          if (!releases.has(item.key) || item.type === type) releases.set(item.key, item);
+        }
+      }
+      const events = new Map([...byDay].map(([date, releases]) => [date, [...releases.values()]]));
+      const monthKey = dayKey(month).slice(0, 7);
+      const monthDates = [...events.keys()].filter((date) => date.startsWith(monthKey)).sort();
+      const monthCount = monthDates.reduce((count, date) => count + events.get(date).length, 0);
+      $("month-summary").textContent = `${monthCount} 条升级记录 · ${monthDates.length} 个日期`;
+      const dates = selectedDay ? [selectedDay] : monthDates;
+      const agenda = dates.flatMap((date) => (events.get(date) || []).map((item) => ({ date, item })));
+      $("agenda-title").textContent = selectedDay || "本月节点";
+      $("clear-day").hidden = !selectedDay;
+      renderCalendar(events);
+      renderRecords("agenda", agenda, selectedDay ? "当天没有匹配的记录。" : "本月没有匹配的记录。");
+      if (!$("security-panel").hidden) {
+        const security = matching.filter((item) => item.type === "security").map((item) => ({ item }));
+        renderRecords("security", security, "没有匹配的安全升级。");
+      }
+      const pending = filtered.filter((item) => !item.dates.length && item.schedule_status).map((item) => ({ item }));
+      $("pending-panel").hidden = !pending.length;
+      renderRecords("pending", pending, "没有匹配的待排期记录。");
+    }
+
+    function changeMonth(direction) {
+      month.setMonth(month.getMonth() + direction);
+      selectedDay = "";
+      render();
+    }
+
+    function load(text, name) {
+      entries = readEntries(text);
+      const today = dayKey(new Date());
+      const dates = entries.flatMap((item) => item.dates).sort();
+      const initialDay = dates.find((date) => date.startsWith(today.slice(0, 7))) ||
+        dates.find((date) => date >= today) || dates.at(-1) || today;
+      month = startOfMonth(new Date(initialDay + "T12:00:00"));
+      selectedDay = "";
+      $("search").value = "";
+      $("type").value = "all";
+      $("layout").hidden = $("source-note").hidden = false;
+      $("status").textContent = `${name} · ${entries.length} 条记录`;
+      render();
+    }
+
+    $("previous").addEventListener("click", () => changeMonth(-1));
+    $("next").addEventListener("click", () => changeMonth(1));
+    $("today").addEventListener("click", () => selectDay(dayKey(new Date()), false));
+    $("clear-day").addEventListener("click", () => {
+      selectedDay = "";
+      render();
+      $("today").focus();
+    });
+    $("search").addEventListener("input", render);
+    $("type").addEventListener("change", render);
+
+    async function defaultCsvText() {
+      if (location.protocol === "file:") {
+        // Browsers restrict fetch() for local files. The collector publishes a
+        // script with the exact CSV contents for this entry point.
+        return new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = `${defaultCsv}.js`;
+          script.onload = () => {
+            if (typeof globalThis.upgradeCalendarDefaultCsv === "string") {
+              resolve(globalThis.upgradeCalendarDefaultCsv);
+            } else {
+              reject(new Error("本地 CSV 数据文件内容有误"));
+            }
+          };
+          script.onerror = () => reject(new Error(`请保留同目录下的 ${defaultCsv}.js`));
+          document.head.append(script);
+        });
+      }
+      const response = await fetch(defaultCsv, { cache: "no-cache" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.text();
+    }
+
+    async function loadDefault() {
+      try {
+        load(await defaultCsvText(), defaultCsv);
+      } catch (error) {
+        $("status").textContent = `默认 CSV 加载失败 · ${error.message}`;
+      }
+    }
+
+    loadDefault();
+  </script>
+</body>
+</html>
