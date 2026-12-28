@@ -16418,3 +16418,186 @@ Hooke adds two post-quantum signature verification precompiles. [BEP-736](https:
 [Full Changelog](https://github.com/bnb-chain/reth-bsc/compare/v1.0.0...v1.0.1)
 
 ---
+
+## mezod
+
+- Mirror repository: `mezod`
+- Platform: `github`
+- Upstream: `mezo-org/mezod`
+
+### v13.0.5
+
+- Tag date: 2026-12-28T23:47:23+08:00
+- Commit: `a90812019a155325f48c19dbe85630ccd8b06473`
+- Tag: https://github.com/mezo-org/mezod/tree/v13.0.5
+- Upgrade check: **unknown** — 无发布说明，无法判断是否包含共识、安全或兼容性修复
+
+_No release notes found._
+
+---
+
+## mina
+
+- Mirror repository: `mina`
+- Platform: `github`
+- Upstream: `MinaProtocol/mina`
+
+### 4.0.6
+
+- Tag date: 2026-12-21T10:09:57+08:00
+- Commit: `a58f371aed8dd8a2471a5b544751885e1a7b0360`
+- Tag: https://github.com/MinaProtocol/mina/tree/4.0.6
+- Release name: Mina Mainnet & Devnet Stable 4.0.6 Release
+- Release: https://github.com/MinaProtocol/mina/releases/tag/4.0.6
+- Release published: 2026-12-29T01:15:29+08:00
+- Notes source: github_release
+
+🎉 **The o1Labs team is proud to announce that the 4.0.6 Stable Release is now ready and available for Mainnet & Devnet!** 🎉
+
+4.0.6 is a stability release for the Mesa networks. We recommend that all node operators and block producers upgrade to it. Chain ids, verification keys and proofs are the same as in 4.0.5, and the archive database schema does not change.
+
+If you run into any issues, please include `Release: 4.0.6` in the name of any issues you create. Please report any issues you encounter [here](https://github.com/MinaProtocol/mina/issues/new/choose)!
+
+### What's Included in 4.0.6?
+
+**Node**
+
+- **General stability and validation improvements.**
+- **Ledger updates:** the node no longer keeps a second copy of a ledger cache that was never used, so writing accounts takes less work.
+- **Smaller daemon dependencies:** the daemon no longer includes the archive node's database code. Nothing changes in how it talks to an archive node.
+
+**Networking**
+
+- **Address updates:** in some network setups, the libp2p helper listed its external address twice and sent its address record to all peers every 5 seconds, even when nothing had changed. It now lists each address once, which lowers the load on nodes with many peers.
+- **New libp2p helper metrics:** `Mina_libp2p_open_connections`, `Mina_libp2p_local_addrs`, `Mina_libp2p_local_addrs_duplicate`, `Mina_libp2p_identify_duration_seconds` and `Mina_libp2p_peerstore_write_duration_seconds`. They help to monitor nodes with many peers, such as seeds.
+
+**GraphQL and CLI**
+
+- **Optional request signing:** with the new flag `--graphql-auth-keys`, the GraphQL server on `--rest-port` accepts only requests to `/graphql` that are signed with one of the listed Ed25519 keys. Signed requests must be POST requests without URL query parameters. Without the flag, nothing changes.
+- **Log export:** exported logs are now always named after the export time in UTC, for example `mina-daemon-logs-2026-12-18_15-40-02.tar.gz`, and the command prints the path. Export also gives a clear error when the config directory does not exist, and removes its temporary files when it fails.
+
+**Rosetta**
+
+- **Smaller package:** `mina-rosetta-generic` no longer contains test programs. Its download is about half the size (106 MB instead of 201 MB on Debian 12).
+- **Installing Rosetta on its own:** the package now declares all the system libraries it needs, so `mina-rosetta` starts without the daemon or archive package installed.
+
+**Archive node**
+
+- **Missing blocks guardian:** `mina-missing-blocks-guardian` now checks for missing blocks itself, and no longer starts `mina-missing-blocks-auditor` as a separate program. It no longer runs the auditor's other checks, which could stop a recovery.
+- **Hardfork toolbox:** `mina-archive-hardfork-toolbox` now closes its database connections when a check or a chain conversion ends, so scripts can rename or drop the database right after. The `fork-candidate confirmations` error now names the right blocks.
+
+---
+
+Supported environments include Linux (Debian 12, Ubuntu 22.04 LTS & Ubuntu 24.04 LTS), and any host machine with Docker.
+
+---
+
+### Action items
+
+- **Daemon:** no configuration change is needed. `mina client export-logs` and `export-local-logs` no longer accept `--tarfile`, and the `exportLogs` GraphQL mutation no longer accepts `basename`. Remove them from your scripts and read the archive path from the output.
+- **Archive node:** no schema change from 4.0.5, so there is no upgrade script to run. If you upgrade from 4.0.3 or older, first follow the [4.0.4 upgrade steps](https://github.com/MinaProtocol/mina/releases/tag/4.0.4).
+- **Missing blocks guardian:** the flag `--missing-blocks-auditor` and the variable `MISSING_BLOCKS_AUDITOR` are removed. Delete them from your scripts: the flag now gives an error. To check chain statuses and the length of the canonical chain, run `mina-missing-blocks-auditor` directly.
+
+### Known issues
+
+- If the download of the peer list from `--peer-list-url` fails at start (for example `connection attempt timeout`), the daemon stops ([#19607](https://github.com/MinaProtocol/mina/issues/19607)). Start it again, or serve a copy of the peer list from your own network.
+- `docker stop` and Kubernetes pod restarts stop the daemon without its shutdown steps, so a restarted node can need a full bootstrap. To stop the daemon cleanly, send `SIGTERM` to the `mina` process inside the container (`docker exec <container> pkill -TERM -x mina`), then wait for the container to exit.
+
+---
+
+**Upgrading & Connecting to Mainnet**
+
+**Debian Packages:**
+
+**Debian Repository:** First, set up and update the signed `stable` Debian Repository for your platform with the following commands:
+
+```
+sudo rm -f /etc/apt/sources.list.d/mina*.list
+curl -fsSL https://stable.apt.packages.minaprotocol.com/repo-signing-key.asc | sudo gpg --dearmor -o /usr/share/keyrings/mina.gpg
+echo "deb [signed-by=/usr/share/keyrings/mina.gpg] https://stable.apt.packages.minaprotocol.com $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/mina.list
+sudo apt-get update
+```
+
+The unsigned `packages.o1test.net` repository is still supported and also carries 4.0.6. The signed repository is preferred, because apt verifies the package signatures. If you keep using `packages.o1test.net`, set it up with:
+
+```
+sudo rm -f /etc/apt/sources.list.d/mina*.list
+echo "deb [trusted=yes] http://packages.o1test.net $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/mina.list
+sudo apt-get update
+```
+
+Then, install the package(s) that you need:
+
+**Mina Daemon:** `sudo apt-get install --allow-downgrades -y mina-mainnet=4.0.6-a58f371`
+
+**Mina Archive:** `sudo apt-get install --allow-downgrades -y mina-archive-mainnet=4.0.6-a58f371`
+
+**Mina Rosetta:** `sudo apt-get install --allow-downgrades -y mina-rosetta-mainnet=4.0.6-a58f371`
+
+**Config File:** `/var/lib/coda/config_a58f371a.json`
+
+**Docker Images:**
+
+Every docker image is built for each of the supported platforms, replace `CODENAME` in the images below with your choice of `jammy`, `noble`, or `bookworm` to select the base docker image.
+
+**Mina Daemon:** `minaprotocol/mina-daemon:4.0.6-a58f371-CODENAME-mainnet`
+
+**Mina Archive:** `minaprotocol/mina-archive:4.0.6-a58f371-CODENAME-mainnet`
+
+**Mina Rosetta:** `minaprotocol/mina-rosetta:4.0.6-a58f371-CODENAME-mainnet`
+
+**Step by Step Guide:**
+
+*Docker only* Make sure to run with:
+`--peer-list-url https://bootnodes.minaprotocol.com/networks/mainnet.txt` or add `PEER_LIST_URL=https://bootnodes.minaprotocol.com/networks/mainnet.txt` to your `.mina-env`.
+
+Run mina daemon with:
+
+`mina daemon --peer-list-url https://bootnodes.minaprotocol.com/networks/mainnet.txt`
+
+Check out [our documentation](https://docs.minaprotocol.com/node-operators/validator-node/connecting-to-the-network) for complete instructions on using this version to connect to Mainnet.
+
+If you are running the correct version on the correct network **MAINNET**, `mina client status` will show:
+
+```
+Chain id:     0718f61ab88f9d0fa643ff4dc3a3d5998dd6d51a6008b2b0339b0dbb26133886
+Git SHA-1:    a58f371aed8dd8a2471a5b544751885e1a7b0360
+```
+
+---
+
+**Upgrading & Connecting to Devnet**
+
+Use the same Debian repository setup as above, then install:
+
+**Mina Daemon:** `sudo apt-get install --allow-downgrades -y mina-devnet=4.0.6-a58f371`
+
+**Mina Archive:** `sudo apt-get install --allow-downgrades -y mina-archive-devnet=4.0.6-a58f371`
+
+**Mina Rosetta:** `sudo apt-get install --allow-downgrades -y mina-rosetta-devnet=4.0.6-a58f371`
+
+**Config File:** `/var/lib/coda/config_a58f371a.json`
+
+**Docker Images:**
+
+**Mina Daemon:** `minaprotocol/mina-daemon:4.0.6-a58f371-CODENAME-devnet`
+
+**Mina Archive:** `minaprotocol/mina-archive:4.0.6-a58f371-CODENAME-devnet`
+
+**Mina Rosetta:** `minaprotocol/mina-rosetta:4.0.6-a58f371-CODENAME-devnet`
+
+*Docker only* Make sure to run with:
+`--peer-list-url https://bootnodes.minaprotocol.com/networks/devnet.txt` or add `PEER_LIST_URL=https://bootnodes.minaprotocol.com/networks/devnet.txt` to your `.mina-env`.
+
+Run mina daemon with:
+
+`mina daemon --peer-list-url https://bootnodes.minaprotocol.com/networks/devnet.txt`
+
+If you are running the correct version on the correct network **DEVNET**, `mina client status` will show:
+
+```
+Chain id:     ebfce0d570bc22eb041e1a7b0a46bbc3ed5d0a1030ef2ab5e36eef908b93eba8
+Git SHA-1:    a58f371aed8dd8a2471a5b544751885e1a7b0360
+```
+
+---

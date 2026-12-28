@@ -312,6 +312,19 @@
       "upgrade_reason": "仅提及为列出的Terra钱包添加恢复锁，未说明是否影响节点运行或共识，信息不足。",
       "upstream_slug": "phoenix-directive/core"
     },
+    "github:mezod:v13.0.5:a90812019a155325f48c19dbe85630ccd8b06473": {
+      "checked_at": "2026-12-28T19:02:01+00:00",
+      "commit_sha": "a90812019a155325f48c19dbe85630ccd8b06473",
+      "mirror_repository": "mezod",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "984f0a463edfb7f65c9435818586bfc1e2008089fd44a2d35fdea2f4deed3c3e",
+      "repository": "mezod",
+      "tag": "v13.0.5",
+      "upgrade_needed": "unknown",
+      "upgrade_reason": "无发布说明，无法判断是否包含共识、安全或兼容性修复",
+      "upstream_slug": "mezo-org/mezod"
+    },
     "github:morph:v0.6.7:1e9dbd19cdfc33cc83f0c574de18dab063b4cecd": {
       "checked_at": "2026-12-27T00:23:54+00:00",
       "commit_sha": "1e9dbd19cdfc33cc83f0c574de18dab063b4cecd",
