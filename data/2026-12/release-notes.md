@@ -16656,3 +16656,74 @@ _No release notes found._
 _No release notes found._
 
 ---
+
+## jito-solana
+
+- Mirror repository: `jito-solana`
+- Platform: `github`
+- Upstream: `jito-foundation/jito-solana`
+
+### v5.0.0-beta.0-jito
+
+- Tag date: 2026-12-29T13:31:38+08:00
+- Commit: `7449d91d7ee7b0f045a145b1a5002211064ff2ff`
+- Tag: https://github.com/jito-foundation/jito-solana/tree/v5.0.0-beta.0-jito
+- Release name: Testnet - v5.0.0-beta.0-jito
+- Release: https://github.com/jito-foundation/jito-solana/releases/tag/v5.0.0-beta.0-jito
+- Release published: 2026-12-29T22:30:41+08:00
+- Notes source: github_release
+- Upgrade check: **yes** — 主网节点大版本升级，含启动参数移除、RPC删除、账本格式变化及回滚限制，需按步骤升级。
+
+Based on [agave v5.0.0-beta.0](https://github.com/anza-xyz/agave/releases/tag/v5.0.0-beta.0). The [5.0.0 changelog](https://github.com/anza-xyz/agave/blob/v5.0.0-beta.0/CHANGELOG.md) lists everything that changed since v4.5.
+
+## Upgrading from v4.5
+
+- **Startup flags:** the validator won't start with a flag that v5.0 removed. Take these out first:
+  - Voting and PoH: `--tower`, `--require-tower`, `--vote-use-quic`, `--no-wait-for-vote-to-start-leader`, `--no-delay-leader-block-for-pending-fork`, `--no-poh-speed-test`, `--poh-hashes-per-batch`, `--poh-pinned-cpu-core`, `--experimental-poh-pinned-cpu-core`
+  - Accounts: `--account-shrink-path`, `--accounts-db-access-storages-method`, `--accounts-db-cache-limit-mb`, `--accounts-db-foreground-threads`, `--enable-accounts-disk-index`, `--no-skip-initial-accounts-db-clean`
+  - Other: `--tpu-vote-transaction-receive-threads`, `--rpc-pubsub-enable-vote-subscription`
+- **`--bind-address`** takes a single IP address, because multihoming is gone.
+- **Relayer and block engine URLs** must start with `http://` or `https://`. The validator won't start with a URL like `host:443`.
+- **XDP:** `--xdp-zero-copy` fails at startup on bonded interfaces and on drivers without zero-copy support.
+- **RPC:** the account scan methods are gone: `getProgramAccounts`, `getLargestAccounts`, `getSupply`, `getTokenLargestAccounts`, `getTokenAccountsByOwner` and `getTokenAccountsByDelegate`. `sendTransaction` and `simulateTransaction` return error `-32602` for a transaction with too many accounts or a duplicate account.
+- **Geyser plugins** receive account updates as `ReplicaAccountInfoV5`.
+- **External schedulers** must not run conflicting transactions in parallel, because Agave's banks no longer lock accounts.
+
+## Rolling back
+
+v4.5.2-jito and older panic on the bank hashes this release writes to the ledger. Before starting one:
+
+1. Stop the validator.
+2. Move `rocksdb` out of the ledger directory.
+3. Start the older version from a snapshot.
+
+---
+
+## waves
+
+- Mirror repository: `Waves`
+- Platform: `github`
+- Upstream: `wavesplatform/Waves`
+
+### v1.7.1
+
+- Tag date: 2026-12-30T01:44:37+08:00
+- Commit: `82175afe06aafaf76a5441c210368835ca7c2576`
+- Tag: https://github.com/wavesplatform/Waves/tree/v1.7.1
+- Release name: Version 1.7.1 (Testnet + Stagenet)
+- Release: https://github.com/wavesplatform/Waves/releases/tag/v1.7.1
+- Release published: 2026-12-30T02:03:36+08:00
+- Notes source: github_release
+- Upgrade check: **no** — 明确仅适用于Testnet和Stagenet，不应在Mainnet使用，主网节点无需升级。
+
+Attention! This release is for Testnet and Stagenet only. Do not use it on Mainnet.
+
+# In this release
+
+This release addresses some issues discovered during [1.7.0](https://github.com/wavesplatform/Waves/releases/tag/v1.7.0) release process.
+
+## Update notes
+
+There's no need to rebuild the state when updating from 1.7.0.
+
+---

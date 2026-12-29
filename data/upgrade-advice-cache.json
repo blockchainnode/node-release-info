@@ -105,16 +105,16 @@
       "upstream_slug": "base/base"
     },
     "github:bitcoin:v30.6:102155d56259ca8842d4299a42fbac279a537728": {
-      "checked_at": "2026-12-27T00:23:54+00:00",
+      "checked_at": "2026-12-29T18:50:46+00:00",
       "commit_sha": "102155d56259ca8842d4299a42fbac279a537728",
       "mirror_repository": "bitcoin",
       "model": "deepseek-flash",
       "platform": "github",
-      "prompt_sha256": "89fd2e2a5578d8a5276a16d4c57afc8668a34125f326de4b005e4b011ca33bc7",
+      "prompt_sha256": "7e3041410795f8fae749a30073f3d08dde82e37179b9dd7d779c75c335ee40c6",
       "repository": "bitcoin",
       "tag": "v30.6",
       "upgrade_needed": "unknown",
-      "upgrade_reason": "仅有最终版标题和校验和，无变更内容，无法判断。",
+      "upgrade_reason": "发布说明仅给出下载链接，未说明共识、安全或节点运行相关变更，信息不足。",
       "upstream_slug": "bitcoin/bitcoin"
     },
     "github:bitcoin:v31.4:52ef8959d45b8bb119be251bda0691adb1c184cc": {
@@ -297,6 +297,19 @@
       "tag": "v4.5.2-jito",
       "upgrade_needed": "yes",
       "upgrade_reason": "主网版本，修复中止区块导致的内存泄漏并更新上游依赖，建议升级。",
+      "upstream_slug": "jito-foundation/jito-solana"
+    },
+    "github:jito-solana:v5.0.0-beta.0-jito:7449d91d7ee7b0f045a145b1a5002211064ff2ff": {
+      "checked_at": "2026-12-29T18:50:46+00:00",
+      "commit_sha": "7449d91d7ee7b0f045a145b1a5002211064ff2ff",
+      "mirror_repository": "jito-solana",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "de2c987fb824b0d9465d65c9601611f199fd260ff9a803c0b535396a108fc0dc",
+      "repository": "jito-solana",
+      "tag": "v5.0.0-beta.0-jito",
+      "upgrade_needed": "yes",
+      "upgrade_reason": "主网节点大版本升级，含启动参数移除、RPC删除、账本格式变化及回滚限制，需按步骤升级。",
       "upstream_slug": "jito-foundation/jito-solana"
     },
     "github:lighthouse:v9.0.0:b31bb4ede94963a33392ab1925f530650dd70ea0": {
@@ -739,6 +752,19 @@
       "tag": "v1.7.0",
       "upgrade_needed": "no",
       "upgrade_reason": "明确仅限测试网和Stagenet，禁止主网使用，主网节点无需升级。",
+      "upstream_slug": "wavesplatform/Waves"
+    },
+    "github:waves:v1.7.1:82175afe06aafaf76a5441c210368835ca7c2576": {
+      "checked_at": "2026-12-29T18:50:46+00:00",
+      "commit_sha": "82175afe06aafaf76a5441c210368835ca7c2576",
+      "mirror_repository": "Waves",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "7f8e551317e3275d5abd50b955d4174c37ac435670b3c7af4df83bc864992bef",
+      "repository": "waves",
+      "tag": "v1.7.1",
+      "upgrade_needed": "no",
+      "upgrade_reason": "明确仅适用于Testnet和Stagenet，不应在Mainnet使用，主网节点无需升级。",
       "upstream_slug": "wavesplatform/Waves"
     }
   },
