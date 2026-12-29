@@ -16601,3 +16601,58 @@ Git SHA-1:    a58f371aed8dd8a2471a5b544751885e1a7b0360
 ```
 
 ---
+
+## aptos-core
+
+- Mirror repository: `aptos-core`
+- Platform: `github`
+- Upstream: `aptos-labs/aptos-core`
+
+### aptos-node-v1.50.4-hotfix-rc
+
+- Tag date: 2026-12-29T09:39:07+08:00
+- Commit: `bca5877e88dfa25329ddf757b200020da6e8ab36`
+- Tag: https://github.com/aptos-labs/aptos-core/tree/aptos-node-v1.50.4-hotfix-rc
+- Release name: aptos-node-v1.50.4-hotfix-rc
+- Release: https://github.com/aptos-labs/aptos-core/releases/tag/aptos-node-v1.50.4-hotfix-rc
+- Release published: 2026-12-29T09:39:09+08:00
+- Notes source: github_release
+- Upgrade check: **unknown** — 仅说明为 hotfix 预构建二进制，未公布源码与修复内容，无法判断是否涉及共识或安全修复
+
+Hotfix release built from source ref `aptos-node-v1.50.4-hotfix-rc`. Binaries are pre-built and attached as assets. Source for this release is not published in this repository.
+
+---
+
+## nanoreth
+
+- Mirror repository: `nanoreth`
+- Platform: `github`
+- Upstream: `hl-archive-node/nanoreth`
+
+### nb-20261229
+
+- Tag date: 2026-12-29T09:59:13+08:00
+- Commit: `0e77541d2cc695e5b565b20464e43c5d182236d1`
+- Tag: https://github.com/hl-archive-node/nanoreth/tree/nb-20261229
+- Upgrade check: **unknown** — 无发布说明，无法判断改动内容及是否影响节点运行
+
+_No release notes found._
+
+---
+
+## prysm
+
+- Mirror repository: `prysm`
+- Platform: `github`
+- Upstream: `OffchainLabs/prysm`
+
+### v7.5.0
+
+- Tag date: 2026-12-24T05:47:04+08:00
+- Commit: `536398569e03cf34f2cfd6d171ff0c47690d3e18`
+- Tag: https://github.com/OffchainLabs/prysm/tree/v7.5.0
+- Upgrade check: **unknown** — 无发布说明，无法判断是否包含共识、安全或兼容性修复
+
+_No release notes found._
+
+---

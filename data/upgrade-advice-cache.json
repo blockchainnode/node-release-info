@@ -39,6 +39,19 @@
       "upgrade_reason": "私有热修复，明确要求验证者升级、全节点建议升级。",
       "upstream_slug": "aptos-labs/aptos-core"
     },
+    "github:aptos-core:aptos-node-v1.50.4-hotfix-rc:bca5877e88dfa25329ddf757b200020da6e8ab36": {
+      "checked_at": "2026-12-29T02:24:51+00:00",
+      "commit_sha": "bca5877e88dfa25329ddf757b200020da6e8ab36",
+      "mirror_repository": "aptos-core",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "04878751b66b6e9b1231e59fd71390fd7fcd3844a36ade4b107a64863c5eac79",
+      "repository": "aptos-core",
+      "tag": "aptos-node-v1.50.4-hotfix-rc",
+      "upgrade_needed": "unknown",
+      "upgrade_reason": "仅说明为 hotfix 预构建二进制，未公布源码与修复内容，无法判断是否涉及共识或安全修复",
+      "upstream_slug": "aptos-labs/aptos-core"
+    },
     "github:avalanchego:v1.15.5-rc.0:088d735d20a9f6b5362cfe0b2740275f8e9cc53d": {
       "checked_at": "2026-12-27T00:23:54+00:00",
       "commit_sha": "088d735d20a9f6b5362cfe0b2740275f8e9cc53d",
@@ -364,6 +377,19 @@
       "upgrade_reason": "发布说明仅为构建标签，无任何实质变更信息，无法判断。",
       "upstream_slug": "nanocurrency/nano-node"
     },
+    "github:nanoreth:nb-20261229:0e77541d2cc695e5b565b20464e43c5d182236d1": {
+      "checked_at": "2026-12-29T02:24:51+00:00",
+      "commit_sha": "0e77541d2cc695e5b565b20464e43c5d182236d1",
+      "mirror_repository": "nanoreth",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "11011d1dab5ddbe6c4857745facedb91ceaa846145832d517846674005eb8f7f",
+      "repository": "nanoreth",
+      "tag": "nb-20261229",
+      "upgrade_needed": "unknown",
+      "upgrade_reason": "无发布说明，无法判断改动内容及是否影响节点运行",
+      "upstream_slug": "hl-archive-node/nanoreth"
+    },
     "github:nearcore:2.15.3:05eea002db4001577d5784b1eda10c1a113ad72b": {
       "checked_at": "2026-12-27T00:23:54+00:00",
       "commit_sha": "05eea002db4001577d5784b1eda10c1a113ad72b",
@@ -492,6 +518,19 @@
       "tag": "v7.5.0-rc.2",
       "upgrade_needed": "unknown",
       "upgrade_reason": "无发布说明，RC 预发布版本，无法判断是否含共识或安全修复",
+      "upstream_slug": "OffchainLabs/prysm"
+    },
+    "github:prysm:v7.5.0:536398569e03cf34f2cfd6d171ff0c47690d3e18": {
+      "checked_at": "2026-12-29T02:24:51+00:00",
+      "commit_sha": "536398569e03cf34f2cfd6d171ff0c47690d3e18",
+      "mirror_repository": "prysm",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "eb19ead8f54d3c3882b988622a5be7e6b3992b31adee1796dd3e781761afb79d",
+      "repository": "prysm",
+      "tag": "v7.5.0",
+      "upgrade_needed": "unknown",
+      "upgrade_reason": "无发布说明，无法判断是否包含共识、安全或兼容性修复",
       "upstream_slug": "OffchainLabs/prysm"
     },
     "github:scroll-go-ethereum:scroll-v5.11.0-rc.1:029264f750dd805c022e307f75015e02396b55b3": {
