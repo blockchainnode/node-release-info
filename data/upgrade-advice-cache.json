@@ -118,29 +118,29 @@
       "upstream_slug": "bitcoin/bitcoin"
     },
     "github:bitcoin:v31.4:52ef8959d45b8bb119be251bda0691adb1c184cc": {
-      "checked_at": "2026-12-27T00:23:54+00:00",
+      "checked_at": "2026-12-29T10:59:17+00:00",
       "commit_sha": "52ef8959d45b8bb119be251bda0691adb1c184cc",
       "mirror_repository": "bitcoin",
       "model": "deepseek-flash",
       "platform": "github",
-      "prompt_sha256": "42bb8eee5112b53932b127865e845fcec572885832469572cb51844c52849246",
+      "prompt_sha256": "9095a2a1f2a8bc53ca69432994596ea65d1ccd4f39b4db11683989a4d20f1658",
       "repository": "bitcoin",
       "tag": "v31.4",
       "upgrade_needed": "unknown",
-      "upgrade_reason": "仅有最终版标题和校验和，无变更内容，无法判断。",
+      "upgrade_reason": "发布说明仅给出下载链接，未包含任何变更内容，无法判断是否需升级。",
       "upstream_slug": "bitcoin/bitcoin"
     },
     "github:bitcoin:v32.2:361336edc54e2215eb48f2f0bbd8974327817145": {
-      "checked_at": "2026-12-27T00:23:54+00:00",
+      "checked_at": "2026-12-29T10:59:17+00:00",
       "commit_sha": "361336edc54e2215eb48f2f0bbd8974327817145",
       "mirror_repository": "bitcoin",
       "model": "deepseek-flash",
       "platform": "github",
-      "prompt_sha256": "c18acb8c6b710e88410d787e2d8aa084c5ee1e88e60694328141d5e2301f1254",
+      "prompt_sha256": "a2bd6ddf7d4483554f11585c763de6c22267c7704ad968bde3ccd47b93d9624b",
       "repository": "bitcoin",
       "tag": "v32.2",
       "upgrade_needed": "unknown",
-      "upgrade_reason": "仅有最终版标题和校验和，无变更内容，无法判断。",
+      "upgrade_reason": "发布说明仅给出下载链接，未包含任何变更内容，无法判断是否需升级。",
       "upstream_slug": "bitcoin/bitcoin"
     },
     "github:bor:v2.13.1:697f18b4d3849eb813581139fe13ac0ad44c0a07": {
@@ -326,17 +326,30 @@
       "upstream_slug": "phoenix-directive/core"
     },
     "github:mezod:v13.0.5:a90812019a155325f48c19dbe85630ccd8b06473": {
-      "checked_at": "2026-12-28T19:02:01+00:00",
+      "checked_at": "2026-12-29T10:59:17+00:00",
       "commit_sha": "a90812019a155325f48c19dbe85630ccd8b06473",
       "mirror_repository": "mezod",
       "model": "deepseek-flash",
       "platform": "github",
-      "prompt_sha256": "984f0a463edfb7f65c9435818586bfc1e2008089fd44a2d35fdea2f4deed3c3e",
+      "prompt_sha256": "688d5772e732c2de286bb599781c5ebb8160c3eb69bb17f9e9d9e60aa86374ca",
       "repository": "mezod",
       "tag": "v13.0.5",
-      "upgrade_needed": "unknown",
-      "upgrade_reason": "无发布说明，无法判断是否包含共识、安全或兼容性修复",
+      "upgrade_needed": "yes",
+      "upgrade_reason": "主网稳定补丁，修复交易/区块处理及JSON-RPC安全，强烈建议所有节点升级，无共识变更。",
       "upstream_slug": "mezo-org/mezod"
+    },
+    "github:mina:4.0.6:a58f371aed8dd8a2471a5b544751885e1a7b0360": {
+      "checked_at": "2026-12-29T10:59:17+00:00",
+      "commit_sha": "a58f371aed8dd8a2471a5b544751885e1a7b0360",
+      "mirror_repository": "mina",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "f51df578315fd3f3039b7ba5dd66978f4cf43145522b829b12f2b8768a7648b2",
+      "repository": "mina",
+      "tag": "4.0.6",
+      "upgrade_needed": "yes",
+      "upgrade_reason": "主网稳定版，建议所有节点和出块者升级；含稳定性修复，无数据库架构变更。",
+      "upstream_slug": "MinaProtocol/mina"
     },
     "github:morph:v0.6.7:1e9dbd19cdfc33cc83f0c574de18dab063b4cecd": {
       "checked_at": "2026-12-27T00:23:54+00:00",
@@ -378,16 +391,16 @@
       "upstream_slug": "nanocurrency/nano-node"
     },
     "github:nanoreth:nb-20261229:0e77541d2cc695e5b565b20464e43c5d182236d1": {
-      "checked_at": "2026-12-29T02:24:51+00:00",
+      "checked_at": "2026-12-29T10:59:17+00:00",
       "commit_sha": "0e77541d2cc695e5b565b20464e43c5d182236d1",
       "mirror_repository": "nanoreth",
       "model": "deepseek-flash",
       "platform": "github",
-      "prompt_sha256": "11011d1dab5ddbe6c4857745facedb91ceaa846145832d517846674005eb8f7f",
+      "prompt_sha256": "8703e0f127e5655cea40061bf089a91feeb277370e778d4073bfd53177b3c067",
       "repository": "nanoreth",
       "tag": "nb-20261229",
-      "upgrade_needed": "unknown",
-      "upgrade_reason": "无发布说明，无法判断改动内容及是否影响节点运行",
+      "upgrade_needed": "no",
+      "upgrade_reason": "仅修复多路复用模式下RPC指标记录，优先级低，无需重同步，不影响节点运行。",
       "upstream_slug": "hl-archive-node/nanoreth"
     },
     "github:nearcore:2.15.3:05eea002db4001577d5784b1eda10c1a113ad72b": {
@@ -521,16 +534,16 @@
       "upstream_slug": "OffchainLabs/prysm"
     },
     "github:prysm:v7.5.0:536398569e03cf34f2cfd6d171ff0c47690d3e18": {
-      "checked_at": "2026-12-29T02:24:51+00:00",
+      "checked_at": "2026-12-29T10:59:17+00:00",
       "commit_sha": "536398569e03cf34f2cfd6d171ff0c47690d3e18",
       "mirror_repository": "prysm",
       "model": "deepseek-flash",
       "platform": "github",
-      "prompt_sha256": "eb19ead8f54d3c3882b988622a5be7e6b3992b31adee1796dd3e781761afb79d",
+      "prompt_sha256": "9f899c5c84403f4f48d7d63ed16f258010f1e3d4869ad603b20965cde1f373f7",
       "repository": "prysm",
       "tag": "v7.5.0",
-      "upgrade_needed": "unknown",
-      "upgrade_reason": "无发布说明，无法判断是否包含共识、安全或兼容性修复",
+      "upgrade_needed": "yes",
+      "upgrade_reason": "强制升级：主网/Sepolia/Hoodi 在指定 epoch 起拒绝含 attester slashing 的区块，且主网 Gloas 分叉已排期，需在 2027-01-07 前升级。",
       "upstream_slug": "OffchainLabs/prysm"
     },
     "github:scroll-go-ethereum:scroll-v5.11.0-rc.1:029264f750dd805c022e307f75015e02396b55b3": {
@@ -610,6 +623,32 @@
       "upgrade_needed": "unknown",
       "upgrade_reason": "仅提及RPC一致性修复，未说明是否影响节点运行或需升级，信息不足",
       "upstream_slug": "0xsoniclabs/sonic"
+    },
+    "github:story:v1.8.2:e4c3747f38e5654e0eef659ac0106b528d53aa6c": {
+      "checked_at": "2026-12-29T10:59:17+00:00",
+      "commit_sha": "e4c3747f38e5654e0eef659ac0106b528d53aa6c",
+      "mirror_repository": "story",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "9744ac0e959a1a23db5963fd7a237bb92de6f82e27fde6130b00855563268461",
+      "repository": "story",
+      "tag": "v1.8.2",
+      "upgrade_needed": "yes",
+      "upgrade_reason": "Story 主网强制升级，在高度 26488000 停机并切换到 v1.9.0，需先升级到 v1.8.2。",
+      "upstream_slug": "piplabs/story"
+    },
+    "github:story:v1.9.0:5108f22e5795bade51abab1ee1476eb4faf31a29": {
+      "checked_at": "2026-12-29T10:59:17+00:00",
+      "commit_sha": "5108f22e5795bade51abab1ee1476eb4faf31a29",
+      "mirror_repository": "story",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "e2631913508b2dc809d0979e38b82d7bd60b2d510a02fd0a1f4b82e127eec15d",
+      "repository": "story",
+      "tag": "v1.9.0",
+      "upgrade_needed": "yes",
+      "upgrade_reason": "Story 主网强制硬分叉，高度 26488000 切换，需提前用 cosmovisor 暂存 frontinus 升级。",
+      "upstream_slug": "piplabs/story"
     },
     "github:subtensor:v601:26b0fa5537fa93668b3292f3f00563fcc9e291f3": {
       "checked_at": "2026-12-27T00:23:54+00:00",
