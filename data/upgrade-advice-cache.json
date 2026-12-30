@@ -40,16 +40,29 @@
       "upstream_slug": "aptos-labs/aptos-core"
     },
     "github:aptos-core:aptos-node-v1.50.4-hotfix-rc:bca5877e88dfa25329ddf757b200020da6e8ab36": {
-      "checked_at": "2026-12-29T02:24:51+00:00",
+      "checked_at": "2026-12-30T00:39:33+00:00",
       "commit_sha": "bca5877e88dfa25329ddf757b200020da6e8ab36",
       "mirror_repository": "aptos-core",
       "model": "deepseek-flash",
       "platform": "github",
-      "prompt_sha256": "04878751b66b6e9b1231e59fd71390fd7fcd3844a36ade4b107a64863c5eac79",
+      "prompt_sha256": "6ae3ce9b2df206f0dcbaa59a606b85b1d2db95c11ec8221cb0a78ebb8fd9e9b3",
       "repository": "aptos-core",
       "tag": "aptos-node-v1.50.4-hotfix-rc",
-      "upgrade_needed": "unknown",
-      "upgrade_reason": "仅说明为 hotfix 预构建二进制，未公布源码与修复内容，无法判断是否涉及共识或安全修复",
+      "upgrade_needed": "yes",
+      "upgrade_reason": "私有热修复，明确要求验证者升级、全节点建议升级，涉及节点运行稳定性修复",
+      "upstream_slug": "aptos-labs/aptos-core"
+    },
+    "github:aptos-core:aptos-node-v1.50.4-hotfix:74dacabf79704b88a91c6f3da218bfa1f6a50fe8": {
+      "checked_at": "2026-12-30T00:39:33+00:00",
+      "commit_sha": "74dacabf79704b88a91c6f3da218bfa1f6a50fe8",
+      "mirror_repository": "aptos-core",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "5b8b84c2cac30ea41745aad60cd01fdf4524b7f4ad563083cfc54919727e8f68",
+      "repository": "aptos-core",
+      "tag": "aptos-node-v1.50.4-hotfix",
+      "upgrade_needed": "yes",
+      "upgrade_reason": "主网热修复版本，明确要求验证者升级、全节点建议升级，含节点运行相关修复",
       "upstream_slug": "aptos-labs/aptos-core"
     },
     "github:avalanchego:v1.15.5-rc.0:088d735d20a9f6b5362cfe0b2740275f8e9cc53d": {
@@ -403,6 +416,19 @@
       "upgrade_reason": "发布说明仅为构建标签，无任何实质变更信息，无法判断。",
       "upstream_slug": "nanocurrency/nano-node"
     },
+    "github:nano-node:V29.0DB120:d2f2a09667dce86955fa7d9d8ede43f9eff9ccb4": {
+      "checked_at": "2026-12-30T00:39:33+00:00",
+      "commit_sha": "d2f2a09667dce86955fa7d9d8ede43f9eff9ccb4",
+      "mirror_repository": "nano-node",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "11a01200ee0efed23840cf1ff64fb45d743a7182f1a2eeab26c5f7f36f818d74",
+      "repository": "nano-node",
+      "tag": "V29.0DB120",
+      "upgrade_needed": "unknown",
+      "upgrade_reason": "仅有构建标签，无发布说明，无法判断是否含共识或安全修复",
+      "upstream_slug": "nanocurrency/nano-node"
+    },
     "github:nanoreth:nb-20261229:0e77541d2cc695e5b565b20464e43c5d182236d1": {
       "checked_at": "2026-12-29T10:59:17+00:00",
       "commit_sha": "0e77541d2cc695e5b565b20464e43c5d182236d1",
@@ -700,6 +726,19 @@
       "tag": "v603",
       "upgrade_needed": "yes",
       "upgrade_reason": "Runtime 603 含 credited-flow 修复、circular gamma、pool-depth ramp 等运行时变更，节点需升级以同步运行时。",
+      "upstream_slug": "RaoFoundation/subtensor"
+    },
+    "github:subtensor:v604:c8bd005c7df37d4144a8d11881c51f6cfd2392d1": {
+      "checked_at": "2026-12-30T00:39:33+00:00",
+      "commit_sha": "c8bd005c7df37d4144a8d11881c51f6cfd2392d1",
+      "mirror_repository": "subtensor",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "ad741d6bfcf31507f57a299101bf3e0060007396bb5a19098169be6a1bf26a2a",
+      "repository": "subtensor",
+      "tag": "v604",
+      "upgrade_needed": "yes",
+      "upgrade_reason": "Runtime 604 已在主网生效，含运行时规则与 GRANDPA 存储变更，节点需升级",
       "upstream_slug": "RaoFoundation/subtensor"
     },
     "github:teku:26.12.1:a41c092eb1a268debb8564abe23b4a40a0ae05e7": {

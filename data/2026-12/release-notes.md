@@ -16727,3 +16727,86 @@ This release addresses some issues discovered during [1.7.0](https://github.com/
 There's no need to rebuild the state when updating from 1.7.0.
 
 ---
+
+## aptos-core
+
+- Mirror repository: `aptos-core`
+- Platform: `github`
+- Upstream: `aptos-labs/aptos-core`
+
+### aptos-node-v1.50.4-hotfix
+
+- Tag date: 2026-12-23T23:15:24+08:00
+- Commit: `74dacabf79704b88a91c6f3da218bfa1f6a50fe8`
+- Tag: https://github.com/aptos-labs/aptos-core/tree/aptos-node-v1.50.4-hotfix
+- Release name: [Mainnet] Aptos Node Release v1.50.4
+- Release: https://github.com/aptos-labs/aptos-core/releases/tag/aptos-node-v1.50.4-hotfix
+- Release published: 2026-12-30T08:06:06+08:00
+- Notes source: github_release
+- Upgrade check: **yes** — 主网热修复版本，明确要求验证者升级、全节点建议升级，含节点运行相关修复
+
+# Hotfix Release
+
+This is a private hotfix. The source code is not available yet. Please use the attached binaries or upgrade using the docker image.
+
+## Who should upgrade
+
+- **Validators**: YES
+- **Fullnodes**: Recommended
+
+Hotfix commit: `c8f2b24ef8ac22ba5475599be7e5a608a56d7a34`
+
+---
+
+## nano-node
+
+- Mirror repository: `nano-node`
+- Platform: `github`
+- Upstream: `nanocurrency/nano-node`
+
+### V29.0DB120
+
+- Tag date: 2026-12-30T08:22:25+08:00
+- Commit: `d2f2a09667dce86955fa7d9d8ede43f9eff9ccb4`
+- Tag: https://github.com/nanocurrency/nano-node/tree/V29.0DB120
+- Notes source: annotated_tag
+- Upgrade check: **unknown** — 仅有构建标签，无发布说明，无法判断是否含共识或安全修复
+
+Build tag V29.0DB120
+
+---
+
+## subtensor
+
+- Mirror repository: `subtensor`
+- Platform: `github`
+- Upstream: `RaoFoundation/subtensor`
+
+### v604
+
+- Tag date: 2026-12-30T03:10:32+08:00
+- Commit: `c8bd005c7df37d4144a8d11881c51f6cfd2392d1`
+- Tag: https://github.com/RaoFoundation/subtensor/tree/v604
+- Release name: Runtime 604
+- Release: https://github.com/RaoFoundation/subtensor/releases/tag/v604
+- Release published: 2026-12-30T03:21:47+08:00
+- Notes source: github_release
+- Upgrade check: **yes** — Runtime 604 已在主网生效，含运行时规则与 GRANDPA 存储变更，节点需升级
+
+## What's Changed
+* grandpa: stop persisting concluded rounds by @loayei97 in https://github.com/RaoFoundation/subtensor/pull/3572
+* Release train: send a lost devnet or testnet upgrade again by @UnArbosFive in https://github.com/RaoFoundation/subtensor/pull/3579
+* Benchmarks: show every pull request what its calls cost now by @UnArbosFive in https://github.com/RaoFoundation/subtensor/pull/3577
+* E2E tests: report a rejected transaction even when the answer is late by @UnArbosFive in https://github.com/RaoFoundation/subtensor/pull/3596
+* node: add purge-grandpa-rounds to delete stored GRANDPA round history by @UnArbosFive in https://github.com/RaoFoundation/subtensor/pull/3591
+* Release 604: Runtime 604: coldkey swap consent, account and proxy rules, staking and EVM/RPC updates by @raofoundation-releases[bot] in https://github.com/RaoFoundation/subtensor/pull/3604
+
+## New Contributors
+* @loayei97 made their first contribution in https://github.com/RaoFoundation/subtensor/pull/3572
+* @raofoundation-releases[bot] made their first contribution in https://github.com/RaoFoundation/subtensor/pull/3604
+
+**Full Changelog**: https://github.com/RaoFoundation/subtensor/compare/v603...v604
+
+Runtime 604, built from c8bd005c7df37d4144a8d11881c51f6cfd2392d1 and finalized on mainnet from block 9830527.
+
+---
