@@ -16831,3 +16831,48 @@ Runtime 604, built from c8bd005c7df37d4144a8d11881c51f6cfd2392d1 and finalized o
 Version 2.2.9 is a stability release that improves the handling of transactions, bundles and messages from other nodes. Upgrading is strongly recommended for all node operators, in particular validators.
 
 ---
+
+## subtensor
+
+- Mirror repository: `subtensor`
+- Platform: `github`
+- Upstream: `RaoFoundation/subtensor`
+
+### v606
+
+- Tag date: 2026-12-30T19:40:26+08:00
+- Commit: `9f22150bc83258c8ee65bb67aeaf6db2f24f5f0c`
+- Tag: https://github.com/RaoFoundation/subtensor/tree/v606
+- Release name: Runtime 606
+- Release: https://github.com/RaoFoundation/subtensor/releases/tag/v606
+- Release published: 2026-12-31T01:54:07+08:00
+- Notes source: github_release
+- Upgrade check: **yes** — Runtime 606 已在主网区块 9834082 最终确定，含注册/承诺燃烧与子网排放规则变更，需升级。
+
+## What's Changed
+* Release 605: mining gamma burns for registration/commitments, max subnet emission share by @IntiTechnologies in https://github.com/RaoFoundation/subtensor/pull/3605
+* Faster pull request CI, and a release train that waits for its tests by @UnArbosFive in https://github.com/RaoFoundation/subtensor/pull/3598
+
+
+**Full Changelog**: https://github.com/RaoFoundation/subtensor/compare/v604...v606
+
+Runtime 606, built from 9f22150bc83258c8ee65bb67aeaf6db2f24f5f0c and finalized on mainnet from block 9834082.
+
+---
+
+### v607
+
+- Tag date: 2026-12-30T19:40:26+08:00
+- Commit: `f28fe2cc5b6354987f56e90626a4657fb78a03fa`
+- Tag: https://github.com/RaoFoundation/subtensor/tree/v607
+- Release name: Runtime 607
+- Release: https://github.com/RaoFoundation/subtensor/releases/tag/v607
+- Release published: 2026-12-31T02:22:38+08:00
+- Notes source: github_release
+- Upgrade check: **yes** — Runtime 607 已在主网区块 9834222 最终确定，属于共识运行时升级，节点需同步升级。
+
+**Full Changelog**: https://github.com/RaoFoundation/subtensor/compare/v606...v607
+
+Runtime 607, built from f28fe2cc5b6354987f56e90626a4657fb78a03fa and finalized on mainnet from block 9834222.
+
+---

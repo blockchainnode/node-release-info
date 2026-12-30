@@ -754,6 +754,32 @@
       "upgrade_reason": "Runtime 604 已在主网生效，含运行时规则与 GRANDPA 存储变更，节点需升级",
       "upstream_slug": "RaoFoundation/subtensor"
     },
+    "github:subtensor:v606:9f22150bc83258c8ee65bb67aeaf6db2f24f5f0c": {
+      "checked_at": "2026-12-30T22:06:09+00:00",
+      "commit_sha": "9f22150bc83258c8ee65bb67aeaf6db2f24f5f0c",
+      "mirror_repository": "subtensor",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "0b18c811f8591a2957a816245c290824c0087038170f6ce2e423551dea267948",
+      "repository": "subtensor",
+      "tag": "v606",
+      "upgrade_needed": "yes",
+      "upgrade_reason": "Runtime 606 已在主网区块 9834082 最终确定，含注册/承诺燃烧与子网排放规则变更，需升级。",
+      "upstream_slug": "RaoFoundation/subtensor"
+    },
+    "github:subtensor:v607:f28fe2cc5b6354987f56e90626a4657fb78a03fa": {
+      "checked_at": "2026-12-30T22:06:09+00:00",
+      "commit_sha": "f28fe2cc5b6354987f56e90626a4657fb78a03fa",
+      "mirror_repository": "subtensor",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "57a560085c5df9f34dfc81b20a00d762c9e301927f8158b8f0abac98bb5c8980",
+      "repository": "subtensor",
+      "tag": "v607",
+      "upgrade_needed": "yes",
+      "upgrade_reason": "Runtime 607 已在主网区块 9834222 最终确定，属于共识运行时升级，节点需同步升级。",
+      "upstream_slug": "RaoFoundation/subtensor"
+    },
     "github:teku:26.12.1:a41c092eb1a268debb8564abe23b4a40a0ae05e7": {
       "checked_at": "2026-12-27T00:23:54+00:00",
       "commit_sha": "a41c092eb1a268debb8564abe23b4a40a0ae05e7",
