@@ -16810,3 +16810,24 @@ Build tag V29.0DB120
 Runtime 604, built from c8bd005c7df37d4144a8d11881c51f6cfd2392d1 and finalized on mainnet from block 9830527.
 
 ---
+
+## soniclab-sonic
+
+- Mirror repository: `soniclab-sonic`
+- Platform: `github`
+- Upstream: `0xsoniclabs/sonic`
+
+### v2.2.9
+
+- Tag date: 2026-12-30T19:26:22+08:00
+- Commit: `3cc642f64c973373d763a7d8fa03e31190e3e8c5`
+- Tag: https://github.com/0xsoniclabs/sonic/tree/v2.2.9
+- Release name: v2.2.9
+- Release: https://github.com/0xsoniclabs/sonic/releases/tag/v2.2.9
+- Release published: 2026-12-30T19:33:56+08:00
+- Notes source: github_release
+- Upgrade check: **yes** — 稳定性版本，改进交易、bundle 和消息处理，官方强烈建议所有节点尤其验证者升级。
+
+Version 2.2.9 is a stability release that improves the handling of transactions, bundles and messages from other nodes. Upgrading is strongly recommended for all node operators, in particular validators.
+
+---

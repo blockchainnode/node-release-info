@@ -222,16 +222,16 @@
       "upstream_slug": "IntersectMBO/cardano-node"
     },
     "github:cardano-node:12.0.1:3d11801b2dbec354dfcd66943981f553a6b0093b": {
-      "checked_at": "2026-12-27T00:23:54+00:00",
+      "checked_at": "2026-12-30T16:07:00+00:00",
       "commit_sha": "3d11801b2dbec354dfcd66943981f553a6b0093b",
       "mirror_repository": "cardano-node",
       "model": "deepseek-flash",
       "platform": "github",
-      "prompt_sha256": "53eb53512cf5ca12b8c23043c046877cee5bcfe73a0f5bd08f46bb061ed53177",
+      "prompt_sha256": "ef313b373ef804c291518edf3981c5eb3cee636052e22a42f3e0102016d7f383",
       "repository": "cardano-node",
       "tag": "12.0.1",
-      "upgrade_needed": "unknown",
-      "upgrade_reason": "维护预发布，修正 Dijkstra 创世参数；主网暂不推荐，仅 Preview 硬分叉前需升级，主网节点是否升级不明确。",
+      "upgrade_needed": "yes",
+      "upgrade_reason": "Dijkstra 硬分叉前修复创世配置 minPoolMargin，Preview 节点需升级并更新配置以保持同步。",
       "upstream_slug": "IntersectMBO/cardano-node"
     },
     "github:celestia-app:v11.0.3:b08574da394a8a611aacd83fe0b40d7d0924e0a4": {
@@ -661,6 +661,19 @@
       "tag": "v2.2.9-rc.2",
       "upgrade_needed": "unknown",
       "upgrade_reason": "仅提及RPC一致性修复，未说明是否影响节点运行或需升级，信息不足",
+      "upstream_slug": "0xsoniclabs/sonic"
+    },
+    "github:soniclab-sonic:v2.2.9:3cc642f64c973373d763a7d8fa03e31190e3e8c5": {
+      "checked_at": "2026-12-30T16:07:00+00:00",
+      "commit_sha": "3cc642f64c973373d763a7d8fa03e31190e3e8c5",
+      "mirror_repository": "soniclab-sonic",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "58fac32a37d68e1aacf123afbe838c6154aee58b29ce8df82cac1b26cc8866d2",
+      "repository": "soniclab-sonic",
+      "tag": "v2.2.9",
+      "upgrade_needed": "yes",
+      "upgrade_reason": "稳定性版本，改进交易、bundle 和消息处理，官方强烈建议所有节点尤其验证者升级。",
       "upstream_slug": "0xsoniclabs/sonic"
     },
     "github:story:v1.8.2:e4c3747f38e5654e0eef659ac0106b528d53aa6c": {
