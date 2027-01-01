@@ -16876,3 +16876,20 @@ Runtime 606, built from 9f22150bc83258c8ee65bb67aeaf6db2f24f5f0c and finalized o
 Runtime 607, built from f28fe2cc5b6354987f56e90626a4657fb78a03fa and finalized on mainnet from block 9834222.
 
 ---
+
+## xlayer-reth
+
+- Mirror repository: `xlayer-reth`
+- Platform: `github`
+- Upstream: `okx/xlayer-reth`
+
+### v0.0.8.3-rc.1
+
+- Tag date: 2026-12-25T22:54:56+08:00
+- Commit: `104c62ef84cffed29f8edf7d667831f346a71fa9`
+- Tag: https://github.com/okx/xlayer-reth/tree/v0.0.8.3-rc.1
+- Upgrade check: **unknown** — 无发布说明，无法判断是否含共识、安全或兼容性修复。
+
+_No release notes found._
+
+---

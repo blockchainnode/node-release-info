@@ -1,0 +1,2 @@
+repository,mirror_repository,platform,upstream_slug,tag,tag_date,commit_sha,tag_url,release_name,release_url,release_published_at,notes_source,upgrade_needed,upgrade_reason
+subtensor,subtensor,github,RaoFoundation/subtensor,v608,2027-01-01T05:27:53+08:00,f07227d6c0b25bfe630a269b71b74defd87be922,https://github.com/RaoFoundation/subtensor/tree/v608,Runtime 608,https://github.com/RaoFoundation/subtensor/releases/tag/v608,2027-01-01T05:40:15+08:00,github_release,yes,Runtime 608 已在主网最终确定，含后量子迁移更新，属运行时升级，节点需跟进。

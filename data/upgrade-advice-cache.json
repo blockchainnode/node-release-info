@@ -286,6 +286,19 @@
       "upgrade_reason": "修复 C 链导入导出交易池问题，建议所有节点尤其验证者升级。",
       "upstream_slug": "flare-foundation/go-flare"
     },
+    "github:injective-core:v1.21.1-pq-frontier-1798712726:0000000000007db3f24def71647f401c32d64605": {
+      "checked_at": "2027-01-01T09:58:20+00:00",
+      "commit_sha": "0000000000007db3f24def71647f401c32d64605",
+      "mirror_repository": "injective-core",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "cdd62eabbfac9388edcae83ad9af8a091a7cfc563cb2d62b21042350e2c97fa2",
+      "repository": "injective-core",
+      "tag": "v1.21.1-pq-frontier-1798712726",
+      "upgrade_needed": "no",
+      "upgrade_reason": "仅为测试网 Frontier 沙盒发布，非主网共识或安全修复，运维节点无需升级。",
+      "upstream_slug": "InjectiveFoundation/injective-core"
+    },
     "github:java-tron:GreatVoyage-v4.8.3:d0c6f76fc811345e82d0567b61f4528156345ab5": {
       "checked_at": "2026-12-27T00:23:54+00:00",
       "commit_sha": "d0c6f76fc811345e82d0567b61f4528156345ab5",
@@ -780,6 +793,19 @@
       "upgrade_reason": "Runtime 607 已在主网区块 9834222 最终确定，属于共识运行时升级，节点需同步升级。",
       "upstream_slug": "RaoFoundation/subtensor"
     },
+    "github:subtensor:v608:f07227d6c0b25bfe630a269b71b74defd87be922": {
+      "checked_at": "2027-01-01T09:58:20+00:00",
+      "commit_sha": "f07227d6c0b25bfe630a269b71b74defd87be922",
+      "mirror_repository": "subtensor",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "fd69cd07c050d2834a10fc0cba017cf4b87f2cc0761b17e0f33c27e1b4305b52",
+      "repository": "subtensor",
+      "tag": "v608",
+      "upgrade_needed": "yes",
+      "upgrade_reason": "Runtime 608 已在主网最终确定，含后量子迁移更新，属运行时升级，节点需跟进。",
+      "upstream_slug": "RaoFoundation/subtensor"
+    },
     "github:teku:26.12.1:a41c092eb1a268debb8564abe23b4a40a0ae05e7": {
       "checked_at": "2026-12-27T00:23:54+00:00",
       "commit_sha": "a41c092eb1a268debb8564abe23b4a40a0ae05e7",
@@ -844,6 +870,19 @@
       "upgrade_needed": "no",
       "upgrade_reason": "明确仅适用于Testnet和Stagenet，不应在Mainnet使用，主网节点无需升级。",
       "upstream_slug": "wavesplatform/Waves"
+    },
+    "github:xlayer-reth:v0.0.8.3-rc.1:104c62ef84cffed29f8edf7d667831f346a71fa9": {
+      "checked_at": "2027-01-01T09:58:20+00:00",
+      "commit_sha": "104c62ef84cffed29f8edf7d667831f346a71fa9",
+      "mirror_repository": "xlayer-reth",
+      "model": "deepseek-flash",
+      "platform": "github",
+      "prompt_sha256": "f24b6dcc74d3ae1446925691070f4b52872f370cdbaedcfaa31dcba155886306",
+      "repository": "xlayer-reth",
+      "tag": "v0.0.8.3-rc.1",
+      "upgrade_needed": "unknown",
+      "upgrade_reason": "无发布说明，无法判断是否含共识、安全或兼容性修复。",
+      "upstream_slug": "okx/xlayer-reth"
     }
   },
   "version": 1
